@@ -117,6 +117,7 @@ De esta manera, los estilos tienen una estructura más sencilla y un peso más p
 
 Con este ejercicio aprendí que organizar el código es importante para que un proyecto sea más fácil de entender, modificar y mantener. También comprendí que BEM y la modularidad ayudan a tener un código más ordenado y facilitan el trabajo cuando se desarrolla en equipo.
 ```
+
 ## Hallazgos: Arquitectura Total con Flexbox
 
 **(1) ¿Por qué fue crucial aplicar `min-height: 100vh` y `flex-direction: column`?**
@@ -127,3 +128,27 @@ Antes usábamos `margin-right` en cada enlace, lo que ensuciaba el código y dej
 
 **(3) ¿Cómo BEM, Variables y Flexbox crearon tarjetas resistentes?**
 BEM nos dio clases claras (ej. `.tarjeta__descripcion`), las Variables mantuvieron los colores unificados, y Flexbox (con `flex-grow: 1` en la descripción) creó un "resorte invisible". Si un texto es corto y otro largo, este resorte se estira para empujar el botón de compra siempre al fondo, logrando que todas las tarjetas midan igual y los botones queden alineados.
+
+## Hallazgos: Grid CSS Avanzado (Subactividad 7)
+
+Durante la reestructuración del proyecto, migramos el esqueleto principal de Flexbox a Grid CSS y rediseñamos la vitrina de productos. A continuación, se detalla el propósito y la utilidad de cada técnica implementada:
+
+### 1. `grid-template-areas`: ¿Para qué sirve?
+
+**Qué se hizo:** Se reemplazó el contenedor global (`.app-layout`) para usar Grid y se dibujaron las zonas nombrando las áreas (`"header header"`, `"contenido sidebar"`, `"footer footer"`).
+**Para qué sirve:** Sirve para construir un "mapa mental" del layout directamente en el código. Su gran ventaja es la **legibilidad y el mantenimiento**. En lugar de calcular posiciones complejas o depender del orden del HTML, el CSS se vuelve autoexplicativo. Si mañana el cliente pide mover el menú a la izquierda, solo cambias las palabras en la cuadrícula, sin tocar el HTML.
+
+### 2. `repeat(auto-fit, minmax(280px, 1fr))`: ¿Para qué sirve?
+
+**Qué se hizo:** Se aplicó esta regla a la vitrina de productos (`.catalogo__seccion`) para crear una cuadrícula líquida.
+**Para qué sirve:** Sirve para lograr un **Responsive Design automático y fluido**. Le dice al navegador: _"Crea tantas columnas de mínimo 280px como quepan en la pantalla y reparte el espacio sobrante"_. Su utilidad principal es que adapta el catálogo a monitores grandes, tablets o celulares **sin necesidad de escribir Media Queries**. Es la forma más moderna y limpia de hacer galerías de productos.
+
+### 3. Simbiosis Grid + Flexbox: ¿Para qué sirve?
+
+**Qué se hizo:** Se usó Grid para el layout general y se conservó Flexbox en los componentes internos (el menú del header, el footer y la alineación interna de las tarjetas).
+**Para qué sirve:** Sirve para aplicar la **regla de oro moderna del desarrollo web**. Mezclar ambas tecnologías evita que el código sea un caos. Grid es perfecto para controlar dos dimensiones (filas y columnas simultáneas) en la estructura macro. Flexbox es insuperable para alinear elementos en una sola dimensión en los componentes micro (como centrar un botón). Juntos crean un código más robusto y fácil de escalar.
+
+### 4. `grid-column: span 2`: ¿Para qué sirve?
+
+**Qué se hizo:** Se creó la clase `.tarjeta--estrella` y se aplicó al primer producto para que ocupara el doble de ancho.
+**Para qué sirve:** Sirve para **romper la monotonía visual y jerarquizar el contenido**. Al hacer que un producto ocupe dos columnas, se genera un diseño asimétrico (masonry) que atrae inmediatamente la mirada del usuario hacia ese elemento (por ejemplo, un producto en oferta o el más vendido). Es una gran herramienta de Marketing visual.

@@ -32,24 +32,96 @@ body {
 }
 
 /* =========================================
-   ARQUITECTURA GLOBAL (FLEXBOX LAYOUT)
+   ARQUITECTURA GLOBAL (GRID LAYOUT) - SUBACTIVIDAD 7
    ========================================= */
 .app-layout {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  /* Definimos las zonas: Header arriba, contenido a la izquierda, sidebar a la derecha */
+  grid-template-areas:
+    "header header"
+    "contenido sidebar"
+    "footer footer";
+  grid-template-rows: auto 1fr auto; /* El contenido central empuja al footer hacia abajo */
+  grid-template-columns: 1fr 250px; /* 1fr para el catálogo (flexible), 250px para el sidebar (fijo) */
+  gap: var(--espaciado); /* Canales de respiración */
   min-height: 100vh;
+  padding: var(--espaciado); /* Un poco de aire en los bordes */
 }
 
-/* ENCABEZADO */
+/* Asignación de cada bloque a su zona de la cuadrícula */
 .encabezado {
+  grid-area: header;
   background-color: var(--color-principal);
   padding: 15px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border-radius: var(
+    --radio-tarjeta
+  ); /* Opcional: redondear un poco el header */
 }
 
-/* ESTILO DEL LOGO */
+.pie-pagina {
+  grid-area: footer;
+  background-color: var(--color-principal);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-radius: var(--radio-tarjeta);
+}
+
+/* El contenedor de las tarjetas ocupa el área de "contenido" */
+.main-wrapper {
+  grid-area: contenido;
+  /* Nota: Mantenemos algo de tu flex aquí por si lo necesitas, pero Grid ya hace el trabajo */
+}
+
+/* =========================================
+   CATÁLOGO (VITRINA RESPONSIVE CON GRID)
+   ========================================= */
+.catalogo__seccion {
+  display: grid;
+  /* Magia pura: columnas de mínimo 280px que se adaptan solas */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--espaciado);
+}
+
+/* El título abarca todas las columnas disponibles */
+.catalogo__titulo {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--color-principal);
+}
+
+/* =========================================
+   PRODUCTO ESTRELLA (COMPONENTE ASIMÉTRICO)
+   ========================================= */
+.tarjeta--estrella {
+  grid-column: span 2; /* Ocupa el doble de espacio en la vitrina */
+}
+
+/* En pantallas pequeñas, que vuelva a ocupar 1 sola columna */
+@media (max-width: 600px) {
+  .tarjeta--estrella {
+    grid-column: span 1;
+  }
+  .app-layout {
+    /* En móviles, el sidebar pasa abajo del contenido */
+    grid-template-areas:
+      "header"
+      "contenido"
+      "sidebar"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   ENCABEZADO (ESTILOS INTERNOS)
+   ========================================= */
 .logo {
   color: var(--color-blanco);
   font-weight: bold;
@@ -71,42 +143,8 @@ body {
 }
 
 /* =========================================
-   CONTENEDOR PRINCIPAL (CAMBIO DE NOMBRE AQUÍ)
+   PIE DE PÁGINA (ESTILOS INTERNOS)
    ========================================= */
-.main-wrapper {
-  display: flex;
-  flex: 1; /* Absorbe el alto disponible para empujar el footer hacia abajo */
-  gap: 25px;
-  padding: 25px;
-}
-
-.catalogo {
-  flex: 3;
-}
-
-.catalogo__seccion {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.catalogo__titulo {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: var(--color-principal);
-}
-
-/* PIE DE PÁGINA */
-.pie-pagina {
-  background-color: var(--color-principal);
-  color: white;
-  text-align: center;
-  padding: 20px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-}
-
 .pie-pagina__lista {
   display: flex;
   justify-content: center;

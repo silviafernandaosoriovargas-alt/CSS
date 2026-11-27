@@ -7,18 +7,19 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-
     <!-- CONTENEDOR GLOBAL -->
     <div class="app-layout">
-
       <!-- 1. Encabezado y Barra de Navegación -->
       <header class="encabezado">
-        <div class="logo">Makeup Store</div> 
-        
+        <div class="logo">Makeup Store</div>
+
         <nav class="navegacion">
           <ul class="navegacion__lista">
             <li class="navegacion__item"><a href="#">Inicio</a></li>
@@ -30,21 +31,25 @@
       </header>
 
       <!-- CONTENEDOR CENTRAL (Main y Aside) -->
-      <div class="main-wrapper"> <!-- CAMBIO DE NOMBRE AQUÍ -->
-        
+      <div class="main-wrapper">
         <!-- Zona Central de Productos -->
         <main class="catalogo">
           <section class="catalogo__seccion">
             <h2 class="catalogo__titulo">Nuestros Productos de Maquillaje</h2>
 
-            <!-- PRODUCTO 1 (Con precio de oferta y tachado) -->
-            <article class="tarjeta tarjeta--destacada">
-              <img src="img/base.png" alt="Base líquida HD Mate" class="tarjeta__imagen" />
+            <!-- PRODUCTO 1 (Le agregué la clase tarjeta--estrella para el punto opcional de la guía) -->
+            <article class="tarjeta tarjeta--destacada tarjeta--estrella">
+              <img
+                src="img/base.png"
+                alt="Base líquida HD Mate"
+                class="tarjeta__imagen"
+              />
               <h3 class="tarjeta__titulo">Base Líquida HD Mate</h3>
               <p class="tarjeta__descripcion">
-                Alta cobertura de larga duración con acabado natural y control de grasa para todo el día.
+                Alta cobertura de larga duración con acabado natural y control
+                de grasa para todo el día.
               </p>
-              
+
               <div class="tarjeta__precio-wrapper">
                 <p class="tarjeta__precio">$45.000</p>
                 <p class="tarjeta__precio-anterior">$60.000</p>
@@ -55,12 +60,17 @@
 
             <!-- PRODUCTO 2 (Con precio de oferta y tachado) -->
             <article class="tarjeta">
-              <img src="img/sombras.png" alt="Paleta de Sombras Nude" class="tarjeta__imagen" />
+              <img
+                src="img/sombras.png"
+                alt="Paleta de Sombras Nude"
+                class="tarjeta__imagen"
+              />
               <h3 class="tarjeta__titulo">Paleta de Sombras Nude</h3>
               <p class="tarjeta__descripcion">
-                12 tonos altamente pigmentados entre mates y satinados ideales para cualquier ocasión.
+                12 tonos altamente pigmentados entre mates y satinados ideales
+                para cualquier ocasión.
               </p>
-              
+
               <div class="tarjeta__precio-wrapper">
                 <p class="tarjeta__precio">$65.000</p>
                 <p class="tarjeta__precio-anterior">$80.000</p>
@@ -71,12 +81,17 @@
 
             <!-- PRODUCTO 3 (Precio normal) -->
             <article class="tarjeta">
-              <img src="img/rubor.png" alt="Rubor Líquido Glow" class="tarjeta__imagen" />
+              <img
+                src="img/rubor.png"
+                alt="Rubor Líquido Glow"
+                class="tarjeta__imagen"
+              />
               <h3 class="tarjeta__titulo">Rubor Líquido Glow</h3>
               <p class="tarjeta__descripcion">
-                Aporta un toque de color jugoso y natural a las mejillas con textura ligera y difuminable.
+                Aporta un toque de color jugoso y natural a las mejillas con
+                textura ligera y difuminable.
               </p>
-              
+
               <div class="tarjeta__precio-wrapper">
                 <p class="tarjeta__precio">$30.000</p>
               </div>
@@ -86,12 +101,17 @@
 
             <!-- PRODUCTO 4 (Precio normal) -->
             <article class="tarjeta tarjeta--especial">
-              <img src="img/labial.png" alt="Labial Velvet Matte" class="tarjeta__imagen" />
+              <img
+                src="img/labial.png"
+                alt="Labial Velvet Matte"
+                class="tarjeta__imagen"
+              />
               <h3 class="tarjeta__titulo">Labial Velvet Matte</h3>
               <p class="tarjeta__descripcion">
-                Color intenso de una sola pasada que no reseca los labios y ofrece un terciopelo suave.
+                Color intenso de una sola pasada que no reseca los labios y
+                ofrece un terciopelo suave.
               </p>
-              
+
               <div class="tarjeta__precio-wrapper">
                 <p class="tarjeta__precio">$25.000</p>
               </div>
@@ -100,19 +120,19 @@
             </article>
           </section>
         </main>
+      </div>
+      <!-- Cierra main-wrapper -->
 
-        <!-- Barra Lateral -->
-        <aside class="menu-lateral">
-          <h2 class="menu-lateral__titulo">Categorías</h2>
-          <ul class="menu-lateral__lista">
-            <li class="menu-lateral__item"><a href="#">Rostro y Base</a></li>
-            <li class="menu-lateral__item"><a href="#">Ojos y Cejas</a></li>
-            <li class="menu-lateral__item"><a href="#">Labios</a></li>
-            <li class="menu-lateral__item"><a href="#">Skincare</a></li>
-          </ul>
-        </aside>
-
-      </div> <!-- Cierra main-wrapper -->
+      <!-- Barra Lateral (Sacado del main-wrapper para que Grid lo ponga a la derecha) -->
+      <aside class="menu-lateral">
+        <h2 class="menu-lateral__titulo">Categorías</h2>
+        <ul class="menu-lateral__lista">
+          <li class="menu-lateral__item"><a href="#">Rostro y Base</a></li>
+          <li class="menu-lateral__item"><a href="#">Ojos y Cejas</a></li>
+          <li class="menu-lateral__item"><a href="#">Labios</a></li>
+          <li class="menu-lateral__item"><a href="#">Skincare</a></li>
+        </ul>
+      </aside>
 
       <!-- Pie de página -->
       <footer class="pie-pagina">
@@ -124,8 +144,7 @@
           <li><a href="#">TikTok</a></li>
         </ul>
       </footer>
-
-    </div> <!-- Cierra app-layout -->
-
+    </div>
+    <!-- Cierra app-layout -->
   </body>
 </html>
