@@ -152,3 +152,16 @@ Durante la reestructuración del proyecto, migramos el esqueleto principal de Fl
 
 **Qué se hizo:** Se creó la clase `.tarjeta--estrella` y se aplicó al primer producto para que ocupara el doble de ancho.
 **Para qué sirve:** Sirve para **romper la monotonía visual y jerarquizar el contenido**. Al hacer que un producto ocupe dos columnas, se genera un diseño asimétrico (masonry) que atrae inmediatamente la mirada del usuario hacia ese elemento (por ejemplo, un producto en oferta o el más vendido). Es una gran herramienta de Marketing visual.
+
+
+## ACTIVIDAD 8 Hallazgos: Mobile First y Media Queries
+
+### 1. ¿Por qué la etiqueta `viewport` es la llave maestra del diseño responsivo?
+La etiqueta `<meta name="viewport" content="width=device-width, initial-scale=1.0">` le ordena al navegador móvil que tome el ancho físico real de la pantalla del dispositivo y mantenga una escala inicial de 1.0. Sin esta instrucción, los celulares simulan la pantalla de un monitor de escritorio alejado, encogiendo toda la página en miniatura e impidiendo que se activen correctamente los puntos de quiebre responsivos.
+
+### 2. Diferencia de impacto en rendimiento (CPU/Red): `min-width` (Mobile First) vs. `max-width` (Desktop First)
+* **Mobile First (`min-width`):** El dispositivo móvil únicamente descarga, lee y renderiza las reglas CSS base de una sola columna, ignorando por completo los bloques pesados diseñados para monitores grandes. Esto ahorra consumo de datos móviles, memoria y ciclos de procesamiento (CPU).
+* **Desktop First (`max-width`):** Obliga al teléfono a descargar y procesar primero toda la arquitectura compleja de escritorio para luego tener que sobrescribirla y desarmarla mediante Media Queries, duplicando el trabajo del navegador y haciendo más lenta la carga inicial.
+
+### 3. Reorganización de zonas completas con Grid Areas sin mover etiquetas del HTML
+La propiedad `grid-template-areas` permite bautizar cada bloque principal con un nombre lógico (`header`, `sidebar`, `contenido`, `footer`) y dibujar su ubicación visual directamente en CSS. Gracias a esto, logramos pasar de un apilamiento vertical en celulares a una estructura de dos columnas en pantallas grandes modificando únicamente la plantilla del contenedor en la hoja de estilos, sin necesidad de alterar ni mover etiquetas físicas dentro del archivo HTML.

@@ -32,20 +32,21 @@ body {
 }
 
 /* =========================================
-   ARQUITECTURA GLOBAL (GRID LAYOUT) - SUBACTIVIDAD 7
+   ARQUITECTURA GLOBAL (GRID LAYOUT) - MOBILE FIRST
    ========================================= */
 .app-layout {
   display: grid;
-  /* Definimos las zonas: Header arriba, contenido a la izquierda, sidebar a la derecha */
+  /* 1. Diseño base en una sola columna vertical estricta */
   grid-template-areas:
-    "header header"
-    "contenido sidebar"
-    "footer footer";
-  grid-template-rows: auto 1fr auto; /* El contenido central empuja al footer hacia abajo */
-  grid-template-columns: 1fr 250px; /* 1fr para el catálogo (flexible), 250px para el sidebar (fijo) */
-  gap: var(--espaciado); /* Canales de respiración */
+    "header"
+    "sidebar"
+    "contenido"
+    "footer";
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-columns: 1fr;
+  gap: var(--espaciado);
   min-height: 100vh;
-  padding: var(--espaciado); /* Un poco de aire en los bordes */
+  padding: var(--espaciado);
 }
 
 /* Asignación de cada bloque a su zona de la cuadrícula */
@@ -56,9 +57,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-radius: var(
-    --radio-tarjeta
-  ); /* Opcional: redondear un poco el header */
+  border-radius: var(--radio-tarjeta);
 }
 
 .pie-pagina {
@@ -76,7 +75,6 @@ body {
 /* El contenedor de las tarjetas ocupa el área de "contenido" */
 .main-wrapper {
   grid-area: contenido;
-  /* Nota: Mantenemos algo de tu flex aquí por si lo necesitas, pero Grid ya hace el trabajo */
 }
 
 /* =========================================
@@ -84,7 +82,6 @@ body {
    ========================================= */
 .catalogo__seccion {
   display: grid;
-  /* Magia pura: columnas de mínimo 280px que se adaptan solas */
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--espaciado);
 }
@@ -100,23 +97,7 @@ body {
    PRODUCTO ESTRELLA (COMPONENTE ASIMÉTRICO)
    ========================================= */
 .tarjeta--estrella {
-  grid-column: span 2; /* Ocupa el doble de espacio en la vitrina */
-}
-
-/* En pantallas pequeñas, que vuelva a ocupar 1 sola columna */
-@media (max-width: 600px) {
-  .tarjeta--estrella {
-    grid-column: span 1;
-  }
-  .app-layout {
-    /* En móviles, el sidebar pasa abajo del contenido */
-    grid-template-areas:
-      "header"
-      "contenido"
-      "sidebar"
-      "footer";
-    grid-template-columns: 1fr;
-  }
+  grid-column: span 1; /* En móvil ocupa 1 columna completa */
 }
 
 /* =========================================
@@ -130,6 +111,8 @@ body {
 
 .navegacion__lista {
   display: flex;
+  /* 2. Menú de navegación apilado en columna para móvil */
+  flex-direction: column;
   justify-content: center;
   gap: 30px;
   list-style: none;
@@ -157,4 +140,26 @@ body {
 .pie-pagina__lista a {
   color: white;
   text-decoration: none;
+}
+
+/* =========================================
+   3. MEDIA QUERY PARA TABLET Y ESCRITORIO
+   ========================================= */
+@media (min-width: 768px) {
+  .app-layout {
+    grid-template-areas:
+      "header header"
+      "sidebar contenido"
+      "footer footer";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 250px 1fr;
+  }
+
+  .navegacion__lista {
+    flex-direction: row;
+  }
+
+  .tarjeta--estrella {
+    grid-column: span 2; /* Vuelve a ocupar 2 columnas solo en computador */
+  }
 }
